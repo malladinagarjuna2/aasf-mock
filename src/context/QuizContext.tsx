@@ -716,7 +716,7 @@ export function QuizProvider({ children }: { children: ReactNode }) {
         }
 
         const now = Date.now();
-        const isCurrentlyActive = existing.lastSeen && (now - existing.lastSeen < 20000);
+        const isCurrentlyActive = existing.lastSeen && (now - existing.lastSeen < 25000);
 
         if (isCurrentlyActive && existing.sessionToken !== sessionToken) {
           throw new Error("user already joined");
