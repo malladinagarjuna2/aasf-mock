@@ -3,7 +3,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth, isAllowedEmail } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mail, Lock, Chrome, ArrowRight, Loader2, Eye, EyeOff, Shield, CheckCircle2 } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
 import AASFLogo from '@/src/components/AASFLogo';
 
 export default function Login() {
@@ -62,11 +61,6 @@ export default function Login() {
     }
   };
 
-  const [resetStep, setResetStep] = useState<'request' | 'verify' | 'new-password'>('request');
-  const [resetOtp, setResetOtp] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmNewPassword, setConfirmNewPassword] = useState('');
-
   const handleForgotPasswordRequest = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!resetEmail) return;
@@ -86,14 +80,6 @@ export default function Login() {
     } finally {
       setResetLoading(false);
     }
-  };
-
-  const handleResetOtpVerify = async (e: React.FormEvent) => {
-    setIsForgotPassword(false);
-  };
-
-  const handleSetNewPassword = () => {
-    setIsForgotPassword(false);
   };
 
   return (
